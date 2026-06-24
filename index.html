@@ -1,0 +1,1088 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold Coast Business — Modern One-Page Demo</title>
+  <meta name="description" content="A modern one-page demo site for a business on the Gold Coast, Australia. Services, testimonials, pricing, and contact form." />
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.09);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --line: rgba(255,255,255,.12);
+      --brand: #36d1dc;
+      --brand2:#5b6cff;
+      --accent:#ffd166;
+      --danger:#ff4d6d;
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+      --focus: 0 0 0 4px rgba(54,209,220,.25);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(1200px 700px at 15% -10%, rgba(91,108,255,.35), transparent 60%),
+        radial-gradient(1000px 600px at 95% 5%, rgba(54,209,220,.25), transparent 55%),
+        radial-gradient(900px 600px at 40% 110%, rgba(255,209,102,.18), transparent 55%),
+        linear-gradient(180deg, #071022, var(--bg) 55%, #070e1c);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    button, input, select, textarea{ font: inherit; }
+    img{ max-width: 100%; display: block; }
+
+    /* Layout */
+    .container{
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    .section{
+      padding: 72px 0;
+    }
+    .section-title{
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-title h2{
+      margin: 0;
+      font-size: clamp(22px, 2.4vw, 34px);
+      letter-spacing: -0.02em;
+    }
+    .section-title p{
+      margin: 0;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 15, 30, .62);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .logo{
+      width: 36px; height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(54,209,220,.9), rgba(91,108,255,.9));
+      box-shadow: 0 12px 35px rgba(54,209,220,.18);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .brand small{
+      display: block;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .01em;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .nav-links{
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links a{
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      transition: all .2s ease;
+    }
+    .nav-links a:hover{
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+    }
+    .nav-cta{
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .12s ease, background .2s ease, border-color .2s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.22);
+    }
+    .btn:focus{ outline: none; box-shadow: var(--focus); }
+
+    .btn-primary{
+      border: 1px solid rgba(54,209,220,.45);
+      background: linear-gradient(135deg, rgba(54,209,220,.25), rgba(91,108,255,.25));
+      box-shadow: 0 18px 50px rgba(54,209,220,.14);
+    }
+    .btn-primary .spark{
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255,209,102,.18);
+    }
+
+    .burger{
+      display: none;
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile menu */
+    .mobile-menu{
+      display: none;
+      padding: 0 0 16px;
+    }
+    .mobile-menu .menu{
+      display: grid;
+      gap: 10px;
+      padding-top: 10px;
+    }
+    .mobile-menu a{
+      color: var(--muted);
+      font-weight: 700;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+
+    /* Hero */
+    .hero{
+      padding: 60px 0 34px;
+      position: relative;
+    }
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .hero-badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .hero-badge .pin{
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 6px rgba(54,209,220,.18);
+    }
+    h1{
+      margin: 0;
+      font-size: clamp(34px, 4.6vw, 56px);
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+    .lead{
+      margin: 14px 0 22px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    .hero-actions{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .trust-row{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .trust{
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .trust b{
+      display: block;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .trust span{
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .hero-card{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position: absolute;
+      inset: -2px;
+      background:
+        radial-gradient(400px 240px at 20% 0%, rgba(54,209,220,.35), transparent 60%),
+        radial-gradient(420px 280px at 90% 10%, rgba(91,108,255,.32), transparent 62%);
+      opacity: .9;
+      pointer-events: none;
+    }
+    .hero-card > *{ position: relative; z-index: 1; }
+
+    .quick-form{
+      display: grid;
+      gap: 12px;
+    }
+    .quick-form h3{
+      margin: 6px 0 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .chip-row{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 4px;
+    }
+    .chip{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .chip strong{
+      color: var(--text);
+      font-weight: 900;
+    }
+
+    .field{
+      display: grid;
+      gap: 6px;
+    }
+    label{
+      color: var(--muted);
+      font-weight: 750;
+      font-size: 13px;
+    }
+    .input, textarea, select{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline: none;
+      transition: box-shadow .15s ease, border-color .15s ease, background .2s ease;
+    }
+    textarea{ min-height: 98px; resize: vertical; }
+    .input:focus, textarea:focus, select:focus{
+      box-shadow: var(--focus);
+      border-color: rgba(54,209,220,.55);
+      background: rgba(0,0,0,.24);
+    }
+
+    .hero-legal{
+      margin-top: 10px;
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* Cards & grids */
+    .grid-3{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-2{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      height: 100%;
+    }
+    .icon{
+      width: 44px; height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(54,209,220,.22), rgba(91,108,255,.22));
+      border: 1px solid rgba(255,255,255,.16);
+      display: grid; place-items: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    .card h3{
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14.5px;
+    }
+
+    /* Testimonials */
+    .quote{
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .avatar{
+      width: 44px; height: 44px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,.85);
+    }
+    .quote b{
+      display: block;
+      margin-bottom: 2px;
+    }
+    .quote span{
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .stars{
+      color: var(--accent);
+      font-size: 14px;
+      margin-top: 8px;
+      letter-spacing: .06em;
+    }
+
+    /* Pricing */
+    .price-card{
+      position: relative;
+      overflow: hidden;
+    }
+    .ribbon{
+      position: absolute;
+      top: 16px; right: 16px;
+      font-size: 12px;
+      font-weight: 950;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,209,102,.16);
+      border: 1px solid rgba(255,209,102,.35);
+      color: rgba(255,255,255,.92);
+    }
+    .price{
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 10px 0 8px;
+    }
+    .price .amount{
+      font-size: 34px;
+      font-weight: 1000;
+      letter-spacing: -0.04em;
+    }
+    .price .per{
+      color: var(--muted);
+      font-weight: 750;
+    }
+    .list{
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 14px;
+    }
+    .list li{
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .check{
+      margin-top: 2px;
+      width: 18px; height: 18px;
+      border-radius: 7px;
+      display: grid; place-items: center;
+      background: rgba(54,209,220,.16);
+      border: 1px solid rgba(54,209,220,.35);
+      color: rgba(255,255,255,.92);
+      flex: 0 0 auto;
+      font-size: 12px;
+    }
+
+    /* Contact */
+    .contact-wrap{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .contact-info{
+      display: grid;
+      gap: 14px;
+    }
+    .contact-mini{
+      display: grid;
+      gap: 8px;
+    }
+    .contact-mini b{ font-size: 16px; }
+    .contact-mini p{ margin: 0; color: var(--muted); line-height: 1.6; font-weight: 650; font-size: 14.5px; }
+    .bullets{
+      margin: 0; padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 650;
+      font-size: 14.5px;
+    }
+
+    /* Footer */
+    footer{
+      padding: 26px 0 40px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.70);
+      font-weight: 650;
+    }
+    .footer-row{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tag{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .trust-row{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .contact-wrap{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px){
+      .grid-3{ grid-template-columns: 1fr; }
+      .grid-2{ grid-template-columns: 1fr; }
+      .nav-links{ display: none; }
+      .nav-cta{ display: none; }
+      .burger{ display: inline-flex; }
+      .mobile-menu{ display: none; }
+      .mobile-menu.open{ display: block; }
+      .trust-row{ grid-template-columns: 1fr; }
+      .section{ padding: 56px 0; }
+      .hero{ padding-top: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Go to top">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            Goldcoast Pro Services
+            <small>Reliable • Local • Fast</small>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#services">Services</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn" href="#pricing">View Pricing ✨</a>
+          <a class="btn btn-primary" href="#contact"><span class="spark" aria-hidden="true"></span> Get a Quote</a>
+        </div>
+
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="menu">
+          <a href="#services">Services</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+          <a class="btn btn-primary" style="justify-content:center" href="#contact">Get a Quote ✨</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">
+              <span class="pin" aria-hidden="true"></span>
+              Serving the Gold Coast • Same-week availability
+            </div>
+
+            <h1>Modern solutions for homes & businesses across the Gold Coast.</h1>
+
+            <p class="lead">
+              Looking for a fast, friendly team? We help local customers with standout service—clear pricing,
+              reliable timelines, and results you can see. Based in Gold Coast, Australia.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">
+                <span class="spark" aria-hidden="true"></span>
+                Request a Free Quote
+              </a>
+              <a class="btn" href="#services">Explore Services →</a>
+            </div>
+
+            <div class="trust-row" role="list" aria-label="Key highlights">
+              <div class="trust" role="listitem">
+                <b>⭐ 4.9/5</b>
+                <span>Customer-rated</span>
+              </div>
+              <div class="trust" role="listitem">
+                <b>🕒 24–48h</b>
+                <span>Typical response</span>
+              </div>
+              <div class="trust" role="listitem">
+                <b>📍 Local</b>
+                <span>Gold Coast team</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Quick quote form">
+            <div class="quick-form">
+              <h3>Quick quote</h3>
+              <div class="chip-row" aria-hidden="true">
+                <div class="chip"><strong>1</strong> Choose service</div>
+                <div class="chip"><strong>2</strong> Tell us details</div>
+                <div class="chip"><strong>3</strong> Get a price</div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="qName">Your name</label>
+                  <input class="input" id="qName" type="text" placeholder="e.g., Sam" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="qPhone">Phone</label>
+                  <input class="input" id="qPhone" type="tel" placeholder="e.g., 04xx xxx xxx" autocomplete="tel" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="qService">Service</label>
+                <select id="qService">
+                  <option>Home Cleaning</option>
+                  <option>Commercial Cleaning</option>
+                  <option>Small Repairs</option>
+                  <option>Property Maintenance</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qArea">Area on the Gold Coast</label>
+                <select id="qArea">
+                  <option>Broadbeach</option>
+                  <option>Surfers Paradise</option>
+                  <option>Southport</option>
+                  <option>Robina</option>
+                  <option>Runaway Bay</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qNotes">What do you need help with?</label>
+                <textarea id="qNotes" placeholder="A few details so we can quote accurately..."></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="button" onclick="mockQuickQuote()">
+                <span class="spark" aria-hidden="true"></span>
+                Get Quote
+              </button>
+
+              <div class="hero-legal">
+                ✅ Demo form only — no data is sent. Replace the JS handler with your backend later.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Services</h2>
+          <p>Choose the support you need—each package is built for speed, quality, and clear communication.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧼</div>
+            <h3>Home Cleaning</h3>
+            <p>Refresh your space with reliable, detail-focused cleaning. Perfect for weekly, fortnightly, or one-off cleans.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🏢</div>
+            <h3>Commercial Cleaning</h3>
+            <p>Keep your workplace looking professional. We tailor schedules to reduce disruption and improve presentation.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🛠️</div>
+            <h3>Small Repairs & Maintenance</h3>
+            <p>From quick fixes to basic upkeep, we help keep things running smoothly—without the stress.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">📦</div>
+            <h3>Move-in / Move-out Prep</h3>
+            <p>Get properties ready fast. Ideal for tenants, landlords, and property managers on tight timelines.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">✨</div>
+            <h3>Deep Clean Add-ons</h3>
+            <p>Upgrade your service with targeted deep-cleaning for kitchens, bathrooms, and high-touch areas.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧾</div>
+            <h3>Transparent Quotes</h3>
+            <p>We explain options clearly so you know what you’re paying for—before any work begins.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials" aria-label="Customer testimonials">
+      <div class="container">
+        <div class="section-title">
+          <h2>Testimonials</h2>
+          <p>Local feedback from Gold Coast customers who wanted quick results and friendly service.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="quote">
+              <div class="avatar" aria-hidden="true">AL</div>
+              <div>
+                <b>Amanda L.</b>
+                <span>Broadbeach • Home Cleaning</span>
+                <div class="stars" aria-label="5 star rating">★★★★★</div>
+              </div>
+            </div>
+            <p style="margin-top:12px;">
+              “Super professional and on time. The place looked brand new—would absolutely book again.”
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="quote">
+              <div class="avatar" aria-hidden="true">MR</div>
+              <div>
+                <b>Michael R.</b>
+                <span>Southport • Commercial</span>
+                <div class="stars" aria-label="5 star rating">★★★★★</div>
+              </div>
+            </div>
+            <p style="margin-top:12px;">
+              “Clear communication and great attention to detail. Our team noticed the difference immediately.”
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="quote">
+              <div class="avatar" aria-hidden="true">JK</div>
+              <div>
+                <b>Jade K.</b>
+                <span>Robina • Repairs</span>
+                <div class="stars" aria-label="5 star rating">★★★★★</div>
+              </div>
+            </div>
+            <p style="margin-top:12px;">
+              “Fixed the issues quickly and explained everything in plain English. Highly recommended.”
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <h2>Pricing</h2>
+          <p>Pick a starting point—final quotes depend on size, access, and what’s included.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card price-card">
+            <h3 style="margin:0 0 10px; color: var(--muted);">Starter</h3>
+            <div class="price">
+              <div class="amount">$99</div>
+              <div class="per">from • one-off</div>
+            </div>
+            <ul class="list">
+              <li><span class="check">✓</span> Basic clean for smaller spaces</li>
+              <li><span class="check">✓</span> Standard supplies included</li>
+              <li><span class="check">✓</span> Photo updates after work</li>
+            </ul>
+            <div style="margin-top:16px;">
+              <button class="btn" type="button" onclick="setPricing('Starter')">Choose Starter</button>
+            </div>
+          </article>
+
+          <article class="card price-card" style="border-color: rgba(54,209,220,.28); background: rgba(54,209,220,.07);">
+            <div class="ribbon">Most Popular ✨</div>
+            <h3 style="margin:0 0 10px; color: var(--muted);">Plus</h3>
+            <div class="price">
+              <div class="amount">$149</div>
+              <div class="per">from • best value</div>
+            </div>
+            <ul class="list">
+              <li><span class="check">✓</span> Deep clean highlights (kitchen/bath)</li>
+              <li><span class="check">✓</span> Priority scheduling</li>
+              <li><span class="check">✓</span> Checklist-based quality control</li>
+            </ul>
+            <div style="margin-top:16px;">
+              <button class="btn btn-primary" type="button" onclick="setPricing('Plus')">
+                <span class="spark" aria-hidden="true"></span> Choose Plus
+              </button>
+            </div>
+          </article>
+
+          <article class="card price-card">
+            <h3 style="margin:0 0 10px; color: var(--muted);">Premium</h3>
+            <div class="price">
+              <div class="amount">$219</div>
+              <div class="per">from • thorough</div>
+            </div>
+            <ul class="list">
+              <li><span class="check">✓</span> Full-area deep clean coverage</li>
+              <li><span class="check">✓</span> Add-on flexibility (on request)</li>
+              <li><span class="check">✓</span> Best for move-ins/move-outs</li>
+            </ul>
+            <div style="margin-top:16px;">
+              <button class="btn" type="button" onclick="setPricing('Premium')">Choose Premium</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact & Quote Request</h2>
+          <p>Tell us what you need. We’ll reply within 24–48 hours. (Demo form — replace with your backend.)</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-info">
+            <div class="card">
+              <div class="contact-mini">
+                <b>📍 Gold Coast, Australia</b>
+                <p>Serving Surfers Paradise, Broadbeach, Southport, Robina & surrounding suburbs.</p>
+              </div>
+              <ul class="bullets">
+                <li>Clear communication & upfront estimates</li>
+                <li>Flexible scheduling options</li>
+                <li>Great for homes & small businesses</li>
+              </ul>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="icon" aria-hidden="true">📞</div>
+                <h3>Call / SMS</h3>
+                <p>(07) 5555 0123 (demo) • Mon–Sat</p>
+              </div>
+              <div class="card">
+                <div class="icon" aria-hidden="true">📧</div>
+                <h3>Email</h3>
+                <p>hello@goldcoastpros.example (demo)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" aria-label="Pricing contact form">
+            <form onsubmit="return submitContact(event)">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="cName">Your name</label>
+                  <input class="input" id="cName" type="text" placeholder="e.g., Taylor" required autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="cEmail">Email</label>
+                  <input class="input" id="cEmail" type="email" placeholder="e.g., taylor@email.com" required autocomplete="email" />
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-top:12px;">
+                <div class="field">
+                  <label for="cPhone">Phone (optional)</label>
+                  <input class="input" id="cPhone" type="tel" placeholder="e.g., 04xx xxx xxx" autocomplete="tel" />
+                </div>
+                <div class="field">
+                  <label for="cPackage">Package</label>
+                  <select id="cPackage">
+                    <option>Starter</option>
+                    <option selected>Plus</option>
+                    <option>Premium</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-top:12px;">
+                <div class="field">
+                  <label for="cService">Service</label>
+                  <select id="cService">
+                    <option>Home Cleaning</option>
+                    <option>Commercial Cleaning</option>
+                    <option>Small Repairs & Maintenance</option>
+                    <option>Move-in / Move-out Prep</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cSuburb">Suburb</label>
+                  <input class="input" id="cSuburb" type="text" placeholder="e.g., Broadbeach" required />
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label for="cDetails">Project details</label>
+                <textarea id="cDetails" placeholder="Size/rooms, preferred dates, access notes, and anything we should know..." required></textarea>
+              </div>
+
+              <div class="grid-2" style="margin-top:12px;">
+                <div class="field">
+                  <label for="cBudget">Approx budget (optional)</label>
+                  <select id="cBudget">
+                    <option>Not sure</option>
+                    <option>$100–$150</option>
+                    <option>$150–$250</option>
+                    <option>$250+</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cTime">Preferred contact time</label>
+                  <select id="cTime">
+                    <option>Anytime</option>
+                    <option>Morning</option>
+                    <option>Afternoon</option>
+                    <option>Evening</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-primary" type="submit">
+                  <span class="spark" aria-hidden="true"></span>
+                  Send Request
+                </button>
+                <button class="btn" type="button" onclick="fillSample()">Use Sample Details</button>
+              </div>
+
+              <p class="hero-legal" id="formStatus" role="status" aria-live="polite" style="margin-top:12px;"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-row">
+          <div class="tag">🌊 Gold Coast • Built for mobile • Demo site</div>
+          <div>© <span id="year"></span> Goldcoast Pro Services — All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (burger) {
+      burger.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    // Smooth scroll (nice UX)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Demo pricing selection
+    function setPricing(plan){
+      const select = document.getElementById('cPackage');
+      if (select) {
+        select.value = plan;
+      }
+      const details = document.getElementById('cDetails');
+      if (details && !details.value.trim()) {
+        details.value = `Hi! I'm interested in the ${plan} package. Please quote for my request:\n- Service: (add here)\n- Suburb: (add here)\n- Key details: (add here)\n`;
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Quick quote mock
+    function mockQuickQuote(){
+      const name = document.getElementById('qName')?.value?.trim();
+      const service = document.getElementById('qService')?.value;
+      const area = document.getElementById('qArea')?.value;
+      alert(`✅ Demo: Thanks${name ? ', ' + name : ''}! We'll prepare a quote for:\n• ${service}\n• Area: ${area}\n\n(No message was sent.)`);
+    }
+
+    // Contact form mock submit
+    function submitContact(event){
+      event.preventDefault();
+      const status = document.getElementById('formStatus');
+
+      const name = document.getElementById('cName')?.value?.trim();
+      const email = document.getElementById('cEmail')?.value?.trim();
+      const packagePlan = document.getElementById('cPackage')?.value;
+      const service = document.getElementById('cService')?.value;
+      const suburb = document.getElementById('cSuburb')?.value?.trim();
+
+      if (!name || !email || !suburb) {
+        status.textContent = "⚠️ Please fill in the required fields (name, email, suburb).";
+        return false;
+      }
+
+      status.textContent =
+        `✅ Request received (demo)! We'll contact ${name} about ${service} in ${suburb} (${packagePlan}).`;
+      event.target.reset();
+
+      // Reset back to Plus default (optional UX)
+      const pkg = document.getElementById('cPackage');
+      if (pkg) pkg.value = "Plus";
+      return false;
+    }
+
+    // Fill sample details
+    function fillSample(){
+      document.getElementById('cName').value = "Jordan";
+      document.getElementById('cEmail').value = "jordan@email.com";
+      document.getElementById('cPhone').value = "0412 345 678";
+      document.getElementById('cPackage').value = "Plus";
+      document.getElementById('cService').value = "Home Cleaning";
+      document.getElementById('cSuburb').value = "Broadbeach";
+      document.getElementById('cDetails').value =
+        "3 bed / 2 bath apartment. Need a deep clean for kitchen + bathrooms. Prefer weekday afternoon. Access: secure parking available.";
+      document.getElementById('cBudget').value = "$150–$250";
+      document.getElementById('cTime').value = "Afternoon";
+      document.getElementById('formStatus').textContent = "📝 Sample details added. Tap “Send Request”.";
+    }
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+```
